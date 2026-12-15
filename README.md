@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# currents-flow
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive audio-reactive WebGL ASCII fluid visualizer built with React, TypeScript, Tailwind CSS, and Vite.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Ensure `public/let-it-happen.mp3` is present (place your MP3 in `public/` with that filename).
+2. Install dependencies and start the dev server:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Type-check with `tsc -b` and build for production
+- `npm run lint` — Lint the codebase with Oxlint
+- `npm run preview` — Preview the production build locally
+
+## Project Structure
+
+```text
+public/
+  favicon.svg                 # App favicon
+  let-it-happen.mp3           # Audio track
+src/
+  App.tsx                     # Top-level composition
+  main.tsx                    # React entry point
+  index.css                   # Tailwind CSS entry
+  audio/
+    audioGraph.ts             # Web Audio API speaker pass-through & 125 Hz low-pass analyser
+    beatTracker.ts            # Sub-bass RMS valley tracker, kick transient normalizer & BPM fallback
+  components/
+    CurrentsCanvas.tsx        # Interactive full-bleed WebGL canvas
+    PlayerControls.tsx        # Floating playback & scrubbing controls
+  config/
+    constants.ts              # Audio, visualizer, and interaction constants
+  hooks/
+    useAudioPlayer.ts         # Audio playback state, seeking, Space hotkey & beat sampling
+    useCurrentsCanvas.ts      # DPR canvas sizing, pointer/pulse state & rAF render loop
+  shaders/
+    currents.vert.glsl        # Full-screen quad vertex shader
+    currents.frag.glsl        # Chrome sphere, fluid streamlines, vortex wake & ASCII glyph shader
+  types/
+    visualizer.ts             # Shared visualizer & beat data types
+  utils/
+    formatTime.ts             # Seconds-to-M:SS formatter
+  webgl/
+    currentsRenderer.ts       # WebGL lifecycle, uniform updates & draw calls
+    glUtils.ts                # Shader compilation, program linking & full-screen quad buffer
+    glyphAtlas.ts             # Offscreen canvas ASCII glyph texture atlas generator
+```
